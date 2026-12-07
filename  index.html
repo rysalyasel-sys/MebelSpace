@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Mebel AI — ақылды жиһаз көмекшісі</title>
+<style>
+:root{--green:#214b3b;--green2:#2f6a52;--cream:#f5f0e5;--ink:#1f2b25;--muted:#66736b;--line:#e5e8e2;--white:#fff;--gold:#c99a52}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fbfcfa;line-height:1.55}
+a{text-decoration:none;color:inherit}.wrap{max-width:1160px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);z-index:10;border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;color:var(--green)}
+.logo{width:42px;height:42px;border-radius:13px;background:var(--green);color:white;display:grid;place-items:center;font-size:20px}
+nav{display:flex;gap:22px;font-size:14px;color:#526158}nav a:hover{color:var(--green2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:white;padding:12px 18px;border-radius:12px;font-weight:700;border:0;cursor:pointer}
+.btn.secondary{background:#eaf1ec;color:var(--green)}.btn.gold{background:var(--gold);color:#241d12}
+.hero{padding:78px 0 66px;background:linear-gradient(115deg,#f3efe4 0%,#f7faf6 60%,#e8f0e9 100%)}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:45px;align-items:center}
+.eyebrow{color:var(--green2);font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(38px,5vw,62px);line-height:1.06;margin:14px 0 20px;color:#183c2e;letter-spacing:-1.8px}
+.lead{font-size:18px;color:#536159;max-width:620px}
+.hero-card{background:white;border:1px solid #e1e8e0;border-radius:26px;padding:24px;box-shadow:0 18px 50px #244b3612}
+.room{height:250px;border-radius:18px;background:linear-gradient(145deg,#e8e1d3,#f6f3eb);position:relative;overflow:hidden}
+.room:before{content:"";position:absolute;left:9%;bottom:16%;width:57%;height:42%;background:#b98d61;border-radius:8px 8px 4px 4px;box-shadow:0 13px 0 #8d6848}
+.room:after{content:"";position:absolute;right:10%;bottom:16%;width:22%;height:60%;background:#d2d8ca;border:8px solid #fff;border-radius:9px;box-shadow:inset 0 0 0 2px #9aa997}
+.room .lamp{position:absolute;top:13%;left:34%;width:4px;height:40%;background:#53665a}.room .lamp:after{content:"";position:absolute;top:-9px;left:-16px;width:36px;height:18px;background:#d4ae68;border-radius:50%}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px}.stat{background:#f5f7f3;padding:12px;border-radius:12px;text-align:center}.stat b{display:block;color:var(--green);font-size:20px}.stat span{font-size:12px;color:var(--muted)}
+section{padding:72px 0}.section-head{max-width:700px;margin-bottom:30px}.section-head h2{font-size:34px;color:#1e4434;margin:8px 0}.section-head p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 25px #203d2b08}
+.card .ico{width:46px;height:46px;background:#edf3ee;border-radius:13px;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+.card h3{margin:5px 0 8px;color:#214b3b}.card p{color:var(--muted);font-size:14px;margin:0}
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product{border:1px solid var(--line);border-radius:18px;background:white;overflow:hidden}.product-art{height:150px;display:grid;place-items:center;font-size:66px;background:linear-gradient(135deg,#e8eee7,#f3ecdf)}.product-body{padding:18px}.tag{display:inline-block;font-size:11px;color:var(--green);background:#edf4ee;padding:5px 9px;border-radius:20px;font-weight:700}.product h3{margin:10px 0 4px}.product p{font-size:13px;color:var(--muted);margin:0 0 13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:24px}
+label{font-size:13px;font-weight:700;display:block;margin:12px 0 6px;color:#435249}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid #dce3dc;border-radius:10px;background:#fff;font:inherit;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #b7d1bf;border-color:#7da38a}
+.result{background:#eff5ef;border-radius:14px;padding:18px;margin-top:15px}.result strong{font-size:28px;color:var(--green)}
+.material-row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.material-row:last-child{border:0}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.step{background:#f4f6f2;padding:20px;border-radius:15px}.step:before{counter-increment:step;content:counter(step);width:30px;height:30px;display:grid;place-items:center;background:var(--green);color:white;border-radius:50%;font-weight:bold;margin-bottom:12px}
+.faq details{padding:16px 0;border-bottom:1px solid var(--line)}summary{font-weight:700;cursor:pointer;color:var(--green)}
+.cta{background:var(--green);color:white;border-radius:25px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:20px}.cta p{color:#dce9df}
+footer{background:#172f25;color:#dce8df;padding:35px 0;margin-top:50px}footer small{color:#afc0b4}
+.notice{font-size:12px;color:#7a6650;background:#fff7e9;border:1px solid #f0dfc2;border-radius:10px;padding:12px;margin-top:12px}
+@media(max-width:800px){nav{display:none}.hero-grid,.two{grid-template-columns:1fr}.cards,.catalog{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.cta{display:block}}
+@media(max-width:520px){.cards,.catalog{grid-template-columns:1fr}.hero{padding:52px 0}.statrow{grid-template-columns:1fr 1fr 1fr}.section-head h2{font-size:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#home"><span class="logo">SM</span> Smart Mebel AI</a>
+<nav><a href="#services">Мүмкіндіктер</a><a href="#catalog">Каталог</a><a href="#materials">Материалдар</a><a href="#calculator">Есептегіш</a><a href="#order">Тапсырыс</a></nav>
+<a class="btn" href="https://t.me/Smart_Mebel_AI_bot" target="_blank">AI ботқа өту ↗</a></div></header>
+<main id="home">
+<div class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Жиһаз таңдауды жеңілдететін цифрлық көмекші</div><h1>Жиһазды ақылды түрде таңдаңыз.</h1><p class="lead">Smart Mebel AI — жиһаз түрін таңдауға, материалдарды салыстыруға, өлшем мен шамамен бағаны есептеуге және маманға сұраныс жіберуге көмектесетін жоба.</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:25px"><a class="btn" href="#calculator">Бағаны есептеу</a><a class="btn secondary" href="#catalog">Каталогты көру</a></div></div>
+<div class="hero-card"><div class="room"><div class="lamp"></div></div><div class="statrow"><div class="stat"><b>3</b><span>негізгі бөлім</span></div><div class="stat"><b>24/7</b><span>ботқа сұраныс</span></div><div class="stat"><b>1</b><span>ортақ платформа</span></div></div></div></div></div>
+<section id="services"><div class="wrap"><div class="section-head"><div class="eyebrow">Платформа мүмкіндіктері</div><h2>Бір сайтта бірнеше пайдалы қызмет</h2><p>Пайдаланушы жиһаз туралы ақпаратты бір жерден қарап, келесі қадамға өте алады.</p></div><div class="cards">
+<div class="card"><div class="ico">🪑</div><h3>Жиһаз каталогы</h3><p>Асүй, шкаф, үстел және сөре сияқты жиһаз түрлерін қарау.</p></div>
+<div class="card"><div class="ico">🧱</div><h3>Материал таңдау</h3><p>ЛДСП, МДФ және табиғи ағаштың ерекшеліктерін салыстыру.</p></div>
+<div class="card"><div class="ico">📐</div><h3>Өлшем калькуляторы</h3><p>Ені, биіктігі және тереңдігі бойынша бастапқы есеп жасау.</p></div>
+<div class="card"><div class="ico">💰</div><h3>Бағаны бағалау</h3><p>Өлшем мен материалға байланысты шартты сметаны көру.</p></div>
+<div class="card"><div class="ico">📝</div><h3>Тапсырыс сұранысы</h3><p>Байланыс деректері мен жиһаз сипаттамасын енгізу.</p></div>
+<div class="card"><div class="ico">🤖</div><h3>Telegram AI көмекші</h3><p>Сұрақ қою үшін Smart_Mebel_AI_bot чатына өту.</p></div>
+</div></div></section>
+<section id="catalog" style="background:#f6f8f5"><div class="wrap"><div class="section-head"><div class="eyebrow">Каталог</div><h2>Жиһаз түрлері</h2><p>Төмендегі карточкалар — жобаның демонстрациялық үлгілері.</p></div><div class="catalog">
+<div class="product"><div class="product-art">🗄️</div><div class="product-body"><span class="tag">Сақтау жүйесі</span><h3>Киім шкафы</h3><p>Жатын бөлме мен кіреберіске арналған. Өлшемі мен ішкі бөлімдерін таңдауға болады.</p><a class="btn secondary" href="#order">Сұраныс беру</a></div></div>
+<div class="product"><div class="product-art">🍽️</div><div class="product-body"><span class="tag">Асүй жиһазы</span><h3>Асүй гарнитуры</h3><p>Төменгі және жоғарғы модульдерден тұратын жинақ.</p><a class="btn secondary" href="#order">Сұраныс беру</a></div></div>
+<div class="product"><div class="product-art">🪵</div><div class="product-body"><span class="tag">Жұмыс аймағы</span><h3>Жазу үстелі</h3><p>Оқу мен жұмысқа арналған ықшам үстел нұсқасы.</p><a class="btn secondary" href="#order">Сұраныс беру</a></div></div>
+</div></div></section>
+<section id="materials"><div class="wrap two"><div><div class="eyebrow">Материалдар базасы</div><h2>Материалды дұрыс таңдау маңызды</h2><p style="color:var(--muted)">Жиһаздың беріктігі, сыртқы көрінісі және күтімі қолданылатын материалға байланысты.</p><div class="panel">
+<div class="material-row"><div><b>ЛДСП</b><div style="font-size:13px;color:var(--muted)">Бағасы қолжетімді, түстері мен декорлары көп.</div></div><span class="tag">Үнемді</span></div>
+<div class="material-row"><div><b>МДФ</b><div style="font-size:13px;color:var(--muted)">Өңдеуге ыңғайлы, фасад жасауға қолданылады.</div></div><span class="tag">Әмбебап</span></div>
+<div class="material-row"><div><b>Табиғи ағаш</b><div style="font-size:13px;color:var(--muted)">Табиғи текстурасы бар, күтім мен өңдеуді қажет етеді.</div></div><span class="tag">Табиғи</span></div>
+</div></div>
+<div class="panel"><h3>Қысқаша салыстыру</h3><div class="material-row"><b>Баға</b><span>ЛДСП — төменірек</span></div><div class="material-row"><b>Өңдеу</b><span>МДФ — ыңғайлы</span></div><div class="material-row"><b>Текстура</b><span>Ағаш — табиғи</span></div><div class="notice">Нақты материал мен фурнитураны таңдау жиһаздың мақсатына, жүктемесіне және бюджетіне қарай маманмен нақтыланады.</div></div></div></section>
+<section id="calculator" style="background:#f6f8f5"><div class="wrap two"><div><div class="eyebrow">Интерактивті құрал</div><h2>Жиһаз өлшемі мен бағасын есептеу</h2><p style="color:var(--muted)">Өлшемдерді енгізіңіз. Нәтиже оқу жобасына арналған шартты бағалау болып табылады.</p><div class="panel">
+<label>Жиһаз түрі</label><select id="kind"><option value="1">Жазу үстелі</option><option value="1.8">Киім шкафы</option><option value="2.4">Асүй модулі</option></select>
+<label>Материал</label><select id="mat"><option value="1">ЛДСП</option><option value="1.35">МДФ</option><option value="1.8">Табиғи ағаш</option></select>
+<div class="two" style="gap:12px"><div><label>Ені (см)</label><input id="w" type="number" min="20" max="500" value="120"></div><div><label>Биіктігі (см)</label><input id="h" type="number" min="20" max="300" value="75"></div></div>
+<label>Тереңдігі (см)</label><input id="d" type="number" min="10" max="200" value="60">
+<button class="btn" style="margin-top:16px;width:100%" onclick="calc()">Есептеу</button>
+<div class="result"><span>Шартты бастапқы баға</span><br><strong id="price">—</strong><div id="area" style="font-size:13px;color:#607166">Өлшемді енгізіп, есептеңіз.</div></div>
+<div class="notice">Бұл нақты коммерциялық ұсыныс емес. Бағаға фурнитура, жұмыс ақысы, жеткізу және өңдеу шығындары толық кірмейді.</div>
+</div></div>
+<div class="panel"><h3>Есептеу қалай жұмыс істейді?</h3><div class="steps" style="grid-template-columns:1fr 1fr"><div class="step">Жиһаз түрін таңдаңыз.</div><div class="step">Материалды белгілеңіз.</div><div class="step">Үш өлшемді енгізіңіз.</div><div class="step">Шартты нәтижені алыңыз.</div></div><p style="font-size:13px;color:var(--muted);margin-top:18px">Келесі даму кезеңінде есептеу нақты материал шығыны, фурнитура және өндіріс тарифтерімен байланыстырылуы мүмкін.</p></div></div></section>
+<section id="order"><div class="wrap two"><div><div class="eyebrow">Кері байланыс</div><h2>Жиһазға сұраныс қалдырыңыз</h2><p style="color:var(--muted)">Форма демонстрациялық режимде жұмыс істейді: мәліметтер сайтта сақталмайды және серверге жіберілмейді.</p><div class="panel"><form onsubmit="sendRequest(event)"><label>Аты-жөні</label><input id="name" required placeholder="Атыңыз"><label>Байланыс нөмірі</label><input id="phone" required placeholder="+7 ..."><label>Жиһаз түрі</label><select id="requestKind"><option>Киім шкафы</option><option>Асүй гарнитуры</option><option>Жазу үстелі</option><option>Басқа</option></select><label>Қосымша мәлімет</label><textarea id="details" rows="3" placeholder="Өлшемі, материалы, қалауыңыз..."></textarea><button class="btn" style="margin-top:15px;width:100%">Сұранысты дайындау</button></form><div id="formMsg" class="notice" style="display:none"></div></div></div>
+<div class="panel"><h3>Telegram арқылы кеңесу</h3><p style="color:var(--muted)">Сайттағы батырма Telegram қосымшасын немесе браузердегі бот бетін ашады.</p><a class="btn" href="https://t.me/Smart_Mebel_AI_bot" target="_blank">Smart Mebel AI ботын ашу ↗</a><div class="notice">Қазіргі прототипте сайт пен бот арасында API немесе webhook арқылы автоматты дерек алмасу орнатылмаған. Батырма тек бот чатына бағыттайды.</div><h3 style="margin-top:26px">Жобаның даму бағыты</h3><ul style="color:var(--muted);padding-left:19px"><li>Жеке материалдар мен баға базасын қосу</li><li>Пайдаланушы өтінімдерін серверде сақтау</li><li>Бот пен сайтты API арқылы байланыстыру</li><li>Жеке ұсыныстар мен тапсырыс мәртебесін көрсету</li></ul></div></div></section>
+<section class="faq" style="background:#f6f8f5"><div class="wrap"><div class="section-head"><div class="eyebrow">Жиі қойылатын сұрақтар</div><h2>Пайдаланушыға пайдалы ақпарат</h2></div><details><summary>Есептегіш нақты бағаны көрсете ме?</summary><p>Жоқ. Ол тек оқу жобасына арналған шартты бастапқы бағалауды көрсетеді.</p></details><details><summary>Сайттан ботқа қалай өтемін?</summary><p>Жоғарғы бөліктегі немесе Telegram бөліміндегі батырманы басыңыз.</p></details><details><summary>Өтінім қайда жіберіледі?</summary><p>Қазіргі демо-нұсқада форма деректерді серверге жібермейді. Ол интерфейсті көрсету үшін жасалған.</p></details></div></section>
+<div class="wrap"><div class="cta"><div><h2 style="margin:0">Жиһаз таңдауды бірге жеңілдетейік</h2><p>Smart Mebel AI — жиһаз туралы ақпарат пен цифрлық құралдарды бір ортаға біріктіреді.</p></div><a class="btn gold" href="https://t.me/Smart_Mebel_AI_bot" target="_blank">Ботқа өту ↗</a></div></div>
+</main><footer><div class="wrap"><b>Smart Mebel AI</b><br><small>Оқу жобасының кеңейтілген демонстрациялық прототипі · ИДМП 25-1 · Алматы, 2026</small></div></footer>
+<script>
+function calc(){const w=+document.getElementById('w').value,h=+document.getElementById('h').value,d=+document.getElementById('d').value;
+if(!w||!h||!d||w<20||h<20||d<10){alert('Өлшемдерді дұрыс енгізіңіз.');return}
+const kind=+document.getElementById('kind').value,mat=+document.getElementById('mat').value;
+const area=(w*h+w*d+h*d*0.55)/10000;const price=Math.round((area*18500+18000)*kind*mat/1000)*1000;
+document.getElementById('price').textContent=price.toLocaleString('kk-KZ')+' ₸';document.getElementById('area').textContent='Есептік бет ауданы: '+area.toFixed(2)+' м² · Өлшем: '+w+' × '+h+' × '+d+' см';}
+function sendRequest(e){e.preventDefault();const data={name:document.getElementById('name').value,phone:document.getElementById('phone').value,kind:document.getElementById('requestKind').value,details:document.getElementById('details').value};
+const msg=document.getElementById('formMsg');msg.style.display='block';msg.textContent='Демо-сұраныс дайындалды: '+data.name+' · '+data.kind+'. Бұл нұсқада дерек серверге жіберілмейді. Нақты жіберу үшін backend/API қосу қажет.';}
+</script></body></html>
