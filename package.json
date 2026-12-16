@@ -1,0 +1,26 @@
+{
+  "name": "mebelspace",
+  "version": "1.0.0",
+  "description": "MebelSpace  – жасанды интеллект көмегімен жиһаз таңдауға арналған веб-сайт.",
+  "main": "sw.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rysalyasel-sys/MebelSpace.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rysalyasel-sys/MebelSpace/issues"
+  },
+  "homepage": "https://github.com/rysalyasel-sys/MebelSpace#readme",
+  "dependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0"
+  }
+}
