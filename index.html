@@ -30,7 +30,100 @@ footer{background:#20352b;color:#e4eee7;padding:35px 0;margin-top:25px}footer sm
 <main id="home">
 <div class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Жиһаз және интерьер · жаңа көзқарас</div><h1>Үйіңізге үйлесім сыйлайтын кеңістік.</h1><p class="lead">Өзіңізге ұнайтын жиһазды таңдаңыз, материалдарын салыстырыңыз және өлшеміне қарай бастапқы бағасын есептеңіз. Барлығы бір жерде — MebelSpace.</p><div class="hero-actions"><a class="btn" href="#catalog">Жиһаз таңдау ↗</a><a class="btn outline" href="#designer">Жобалауды бастау</a></div><div class="hero-note"><strong>01</strong><span>Идеядан бастапқы жобаға дейін<br>ыңғайлы цифрлық кеңістік</span></div></div><div class="hero-gallery"><div class="hero-photo"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Жылы реңктегі заманауи қонақ бөлме"></div><div class="photo-tag">Табиғи реңктер · заманауи стиль</div><div class="floating-photo"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=85" alt="Жарық интерьер және жиһаз"></div></div></div></div>
 <div class="trust"><div class="wrap trust-row"><div class="trust-item"><b>01</b> Жиһаз каталогы</div><div class="trust-item"><b>02</b> Жобалау құралы</div><div class="trust-item"><b>03</b> Материалдар базасы</div><div class="trust-item"><b>04</b> Баға есептегіш</div></div></div>
-<section><div class="wrap"><div class="section-head"><div class="eyebrow">MebelSpace мүмкіндіктері</div><h2>Жиһаз таңдауға қажеттінің бәрі</h2><p>Бір сайтта идея іздеңіз, материалды зерттеңіз және өз жобаңызды құрастырыңыз.</p></div><div class="grid3">
+<section id="advanced-calculators" class="catalog-section">
+<div class="wrap">
+<div class="section-head">
+<div class="eyebrow">MebelSpace PRO</div>
+<h2>Кәсіби жиһаз есептегіштері</h2>
+<p>Материал шығынын, парақ санын және жиһаздың толық сметасын есептеңіз.</p>
+</div>
+<div class="grid2">
+<!-- 1. ЛДСП -->
+<div class="panel">
+<h3>1. ЛДСП калькуляторы</h3>
+<label>Ені (см)</label>
+<input id="ldW" type="number" value="120" min="1">
+<label>Биіктігі (см)</label>
+<input id="ldH" type="number" value="200" min="1">
+<label>Тереңдігі (см)</label>
+<input id="ldD" type="number" value="60" min="1">
+<label>Бір парақ бағасы (₸)</label>
+<input id="ldPrice" type="number" value="15000" min="0">
+<label>Парақ өлшемі (м²)</label>
+<input id="ldSheet" type="number" value="5.796" step="0.001" min="0.001">
+<button class="btn" onclick="calculateLDS()">ЛДСП есептеу</button>
+<div class="result" id="ldResult">Нәтиже күтілуде</div>
+</div>
+
+<!-- 2. МДФ -->
+<div class="panel">
+<h3>2. МДФ калькуляторы</h3>
+<label>Ені (см)</label>
+<input id="mdW" type="number" value="120" min="1">
+<label>Биіктігі (см)</label>
+<input id="mdH" type="number" value="200" min="1">
+<label>Тереңдігі (см)</label>
+<input id="mdD" type="number" value="60" min="1">
+<label>Бір парақ бағасы (₸)</label>
+<input id="mdPrice" type="number" value="22000" min="0">
+<label>Парақ ауданы (м²)</label>
+<input id="mdSheet" type="number" value="5.796" step="0.001" min="0.001">
+<button class="btn" onclick="calculateMDF()">МДФ есептеу</button>
+<div class="result" id="mdResult">Нәтиже күтілуде</div>
+</div>
+
+<!-- 3. Материал көлемі -->
+<div class="panel">
+<h3>3. Материал көлемін есептеу</h3>
+<label>Ені (см)</label>
+<input id="areaW" type="number" value="120" min="1">
+<label>Биіктігі (см)</label>
+<input id="areaH" type="number" value="200" min="1">
+<label>Тереңдігі (см)</label>
+<input id="areaD" type="number" value="60" min="1">
+<label>Бөлшектер саны</label>
+<input id="areaCount" type="number" value="1" min="1">
+<button class="btn" onclick="calculateArea()">Көлемді есептеу</button>
+<div class="result" id="areaResult">Нәтиже күтілуде</div>
+</div>
+
+<!-- 4. Фурнитура -->
+<div class="panel">
+<h3>4. Фурнитура және жұмыс ақысы</h3>
+<label>Тұтқалар саны</label>
+<input id="handles" type="number" value="4" min="0">
+<label>Бір тұтқа бағасы (₸)</label>
+<input id="handlePrice" type="number" value="1000" min="0">
+<label>Ілмектер саны</label>
+<input id="hinges" type="number" value="6" min="0">
+<label>Бір ілмек бағасы (₸)</label>
+<input id="hingePrice" type="number" value="700" min="0">
+<label>Жұмыс ақысы (₸)</label>
+<input id="labor" type="number" value="20000" min="0">
+<button class="btn" onclick="calculateHardware()">Шығынды есептеу</button>
+<div class="result" id="hardwareResult">Нәтиже күтілуде</div>
+</div>
+
+<!-- 5. Толық смета -->
+<div class="panel">
+<h3>5. Жиһаздың толық сметасы</h3>
+<label>Материал құны (₸)</label>
+<input id="estimateMaterial" type="number" value="30000" min="0">
+<label>Фурнитура құны (₸)</label>
+<input id="estimateHardware" type="number" value="10000" min="0">
+<label>Жұмыс ақысы (₸)</label>
+<input id="estimateLabor" type="number" value="20000" min="0">
+<label>Жеткізу құны (₸)</label>
+<input id="estimateDelivery" type="number" value="5000" min="0">
+<label>Қосымша шығындар (₸)</label>
+<input id="estimateExtra" type="number" value="3000" min="0">
+<button class="btn" onclick="calculateEstimate()">Толық сметаны есептеу</button>
+<div class="result" id="estimateResult">Нәтиже күтілуде</div>
+</div>
+</div>
+</div>
+</section>
+  <section><div class="wrap"><div class="section-head"><div class="eyebrow">MebelSpace мүмкіндіктері</div><h2>Жиһаз таңдауға қажеттінің бәрі</h2><p>Бір сайтта идея іздеңіз, материалды зерттеңіз және өз жобаңызды құрастырыңыз.</p></div><div class="grid3">
 <div class="feature"><div class="icon">🛋️</div><h3>Жиһаз каталогы</h3><p>Әртүрлі бөлмеге арналған жиһаз үлгілерін қарап, өзіңізге ұнағанын таңдаңыз.</p></div><div class="feature"><div class="icon">🎨</div><h3>Жобалау құралы</h3><p>Жиһаздың түсі мен өлшемін өзгертіп, қарапайым алдын ала көрінісін жасаңыз.</p></div><div class="feature"><div class="icon">🧱</div><h3>Материалдар</h3><p>ЛДСП, МДФ, табиғи ағаш және сәндік қаптамалардың ерекшеліктерін салыстырыңыз.</p></div><div class="feature"><div class="icon">📐</div><h3>Баға есептегіш</h3><p>Өлшем мен материалға сүйеніп, шартты бастапқы бағаны есептеңіз.</p></div><div class="feature"><div class="icon">🖼️</div><h3>Бөлме фотосы</h3><p>Бөлме суретін жүктеп, оны сайт ішінде алдын ала қараңыз.</p></div><div class="feature"><div class="icon">🤖</div><h3>AI көмекші</h3><p>Жиһаз таңдауға қатысты сұрақтарыңызды Telegram көмекшіге жолдаңыз.</p></div></div></div></section>
 <section id="catalog" class="catalog-section"><div class="wrap"><div class="section-head"><div class="eyebrow">Таңдаулы топтамалар</div><h2>Өзіңізге ұнайтын стильді табыңыз</h2><p>Каталогтағы үлгілер — шабыт алуға арналған мысалдар. Жобалау батырмасы арқылы параметрлерді өзгерте аласыз.</p></div><div class="grid3">
 <div class="catalog-card"><div class="product-photo"><img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=85" alt="Заманауи ағаш шкаф"></div><div class="product-body"><span class="pill">Сақтау жүйесі</span><h3>Киім шкафы</h3><p>Жатын бөлме мен кіреберіске арналған ықшам шешім.</p><button class="btn light small" onclick="chooseFurniture('Шкаф')">Жобалау ↗</button></div></div>
@@ -57,4 +150,152 @@ function previewRoom(e){const f=e.target.files[0];if(!f)return;if(!f.type.starts
 function calc(){const w=+document.getElementById('w').value,h=+document.getElementById('h').value,d=+document.getElementById('d').value;if(!w||!h||!d||w<20||h<20||d<10){alert('Өлшемдерді дұрыс енгізіңіз.');return}const k=+document.getElementById('kind').value,m=+document.getElementById('mat').value,a=(w*h+w*d+h*d*.55)/10000,p=Math.round((a*18500+18000)*k*m/1000)*1000;document.getElementById('price').textContent=p.toLocaleString('kk-KZ')+' ₸';document.getElementById('area').textContent='Есептік бет ауданы: '+a.toFixed(2)+' м² · '+w+' × '+h+' × '+d+' см'}
 function getAdvice(){const q=document.getElementById('question').value.toLowerCase(),e=document.getElementById('advice');let s='Материалды таңдағанда жиһаздың қолданылу орнын, ылғалдылықты, жүктемені, күтімін және бюджетті ескеріңіз.';if(q.includes('асүй')||q.includes('ылғал'))s='Асүй үшін ылғалдан қорғайтын қаптамасы бар плиталық материалдарды қарастыруға болады. Шеттерінің сапалы жабылуы мен фурнитураның ылғалға төзімділігі маңызды.';else if(q.includes('арзан')||q.includes('бюджет'))s='Үнемді нұсқа ретінде ЛДСП қарастыруға болады. Қалыңдығын, эмиссия класын, жиек таспасын және фурнитура сапасын салыстырыңыз.';else if(q.includes('фасад')||q.includes('ою'))s='Фасадқа МДФ жиі қолданылады, себебі оны фрезерлеп, әртүрлі қаптамамен әрлеуге болады.';e.style.display='block';e.textContent=s}
 updatePreview();renderProjects();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+function getNumber(id) {
+  return Number(document.getElementById(id).value);
+}
+
+function validNumbers(ids) {
+  for (const id of ids) {
+    const v = getNumber(id);
+    if (!Number.isFinite(v) || v < 0) {
+      alert("Мәндерді дұрыс енгізіңіз.");
+      return false;
+    }
+  }
+  return true;
+}
+
+// Материалдың жуық бет ауданы
+function furnitureArea(w, h, d, count) {
+  return ((w*h + 2*h*d + 2*w*d) / 10000) * count;
+}
+
+// 1. ЛДСП
+function calculateLDS() {
+  const ids = ["ldW","ldH","ldD","ldPrice","ldSheet"];
+  if (!validNumbers(ids)) return;
+
+  const w=getNumber("ldW");
+  const h=getNumber("ldH");
+  const d=getNumber("ldD");
+  const price=getNumber("ldPrice");
+  const sheet=getNumber("ldSheet");
+
+  if (!w || !h || !d || !sheet) {
+    alert("Өлшемдерді нөлден үлкен енгізіңіз.");
+    return;
+  }
+
+  const area=furnitureArea(w,h,d,1)*1.10;
+  const sheets=Math.ceil(area/sheet);
+  const total=sheets*price;
+
+  document.getElementById("ldResult").innerHTML=
+  "<strong>"+area.toFixed(2)+" м²</strong>"+
+  "Қорымен есептелген материал ауданы<br>"+
+  "Қажетті парақ саны: <b>"+sheets+"</b><br>"+
+  "Жалпы құны: <b>"+total.toLocaleString("kk-KZ")+" ₸</b>";
+}
+
+// 2. МДФ
+function calculateMDF() {
+  const ids = ["mdW","mdH","mdD","mdPrice","mdSheet"];
+  if (!validNumbers(ids)) return;
+
+  const w=getNumber("mdW");
+  const h=getNumber("mdH");
+  const d=getNumber("mdD");
+  const price=getNumber("mdPrice");
+  const sheet=getNumber("mdSheet");
+
+  if (!w || !h || !d || !sheet) {
+    alert("Өлшемдерді нөлден үлкен енгізіңіз.");
+    return;
+  }
+
+  const area=furnitureArea(w,h,d,1)*1.10;
+  const sheets=Math.ceil(area/sheet);
+  const total=sheets*price;
+
+  document.getElementById("mdResult").innerHTML=
+  "<strong>"+area.toFixed(2)+" м²</strong>"+
+  "Қорымен есептелген материал ауданы<br>"+
+  "Қажетті парақ саны: <b>"+sheets+"</b><br>"+
+  "Жалпы құны: <b>"+total.toLocaleString("kk-KZ")+" ₸</b>";
+}
+
+// 3. Материал көлемі
+function calculateArea() {
+  const ids=["areaW","areaH","areaD","areaCount"];
+  if (!validNumbers(ids)) return;
+
+  const w=getNumber("areaW");
+  const h=getNumber("areaH");
+  const d=getNumber("areaD");
+  const count=getNumber("areaCount");
+
+  if (!w || !h || !d || !count) {
+    alert("Барлық өлшемді дұрыс енгізіңіз.");
+    return;
+  }
+
+  const area=furnitureArea(w,h,d,count);
+  const withWaste=area*1.10;
+
+  document.getElementById("areaResult").innerHTML=
+  "<strong>"+area.toFixed(2)+" м²</strong>"+
+  "Есептік бет ауданы<br>"+
+  "10% қорымен: <b>"+withWaste.toFixed(2)+" м²</b><br>"+
+  "Бөлшектер саны: "+count;
+}
+
+// 4. Фурнитура және жұмыс
+function calculateHardware() {
+  const ids=["handles","handlePrice","hinges","hingePrice","labor"];
+  if (!validNumbers(ids)) return;
+
+  const handles=getNumber("handles");
+  const hp=getNumber("handlePrice");
+  const hinges=getNumber("hinges");
+  const ip=getNumber("hingePrice");
+  const labor=getNumber("labor");
+
+  const handleTotal=handles*hp;
+  const hingeTotal=hinges*ip;
+  const total=handleTotal+hingeTotal+labor;
+
+  document.getElementById("hardwareResult").innerHTML=
+  "<strong>"+total.toLocaleString("kk-KZ")+" ₸</strong>"+
+  "Тұтқалар: "+handleTotal.toLocaleString("kk-KZ")+" ₸<br>"+
+  "Ілмектер: "+hingeTotal.toLocaleString("kk-KZ")+" ₸<br>"+
+  "Жұмыс ақысы: "+labor.toLocaleString("kk-KZ")+" ₸";
+}
+
+// 5. Толық смета
+function calculateEstimate() {
+  const ids=[
+    "estimateMaterial",
+    "estimateHardware",
+    "estimateLabor",
+    "estimateDelivery",
+    "estimateExtra"
+  ];
+
+  if (!validNumbers(ids)) return;
+
+  const material=getNumber("estimateMaterial");
+  const hardware=getNumber("estimateHardware");
+  const labor=getNumber("estimateLabor");
+  const delivery=getNumber("estimateDelivery");
+  const extra=getNumber("estimateExtra");
+
+  const total=material+hardware+labor+delivery+extra;
+
+  document.getElementById("estimateResult").innerHTML=
+  "<strong>"+total.toLocaleString("kk-KZ")+" ₸</strong>"+
+  "Материал: "+material.toLocaleString("kk-KZ")+" ₸<br>"+
+  "Фурнитура: "+hardware.toLocaleString("kk-KZ")+" ₸<br>"+
+  "Жұмыс ақысы: "+labor.toLocaleString("kk-KZ")+" ₸<br>"+
+  "Жеткізу: "+delivery.toLocaleString("kk-KZ")+" ₸<br>"+
+  "Қосымша: "+extra.toLocaleString("kk-KZ")+" ₸";
+}</script></body></html>
