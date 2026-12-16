@@ -1,0 +1,24 @@
+workflows:
+  ios-capacitor-build:
+    name: MebelSpace iOS Build
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 20
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install dependencies and sync Capacitor
+        script: |
+          npm install
+          npx cap sync ios
+      - name: Build unsigned iOS archive
+        script: |
+          xcodebuild -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath build/App.xcarchive \
+            archive CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+    artifacts:
+      - build/App.xcarchive
